@@ -1,0 +1,367 @@
+.logo {
+    display: flex;
+    gap: 10px;
+    background-color: #f4eee5;
+    color: #493d32;
+    justify-content: space-between;
+}
+
+.logo img {
+    width: 35px;
+
+}
+
+.logo-words {
+    display: flex;
+    gap: 5px;
+}
+
+.mob-menu {
+    cursor: pointer;
+    background: none;
+    border: none;
+
+}
+
+nav {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #f4eee5;
+
+}
+
+.active {
+    display: flex;
+}
+
+nav a {
+    border-top: 1px solid #D8CBB9;
+    color: #493d32;
+    width: -webkit-fill-available;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+}
+
+.mob-menu span {
+    width: 24px;
+    height: 2px;
+    background-color: #493d32;
+    border-radius: 2px;
+    display: flex;
+    margin: 3px;
+}
+
+.heading {
+    color: #493d32;
+    background-image: linear-gradient(rgba(225, 225, 225, 0.5)), url(../assets/images/leaf.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 60px;
+}
+
+.heading button {
+    background-color: seagreen;
+    color: white;
+}
+
+input {
+    width: 40%;
+    padding: 10px 17px;
+    border-radius: 11px;
+    border: none;
+}
+
+
+.categories {}
+
+.categories-list {
+    /* display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px; */
+    max-width: 850px;
+    /* margin: 28px auto 0; */
+    padding: 18px 22px;
+    /* background-color: #EADFD2; */
+    border-radius: 18px;
+
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+}
+
+
+.categories-list button {
+
+    background-color: #F7F1E9;
+    color: #765E4B;
+    border: none;
+    border-radius: 30px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+        color 0.3s ease;
+    width: 100%;
+    padding: 10px 8px;
+    text-align: center;
+
+}
+
+p {
+    color: #765E4B;
+    font-size: 16px;
+
+}
+
+input::placeholder {
+    color: #9A8D83;
+}
+
+button:hover {
+    background-color: #D8C8B8;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.card-heading a {
+    background-color: #f3f0eb;
+    color: #333333;
+    border: 1px solid #e5dfd6;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.inspiration-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img {
+    position: relative;
+
+}
+
+.card-img img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.inspiration-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+button.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+span.card-category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.categories-list .active-button {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}
+
+button.fav-active {
+    background-color: black;
+}
+
+.explore-search {
+    background-color: #E9E5DE;
+    padding: 45px 60px;
+    text-align: center;
+}
+
+
+/* Add Post Page */
+
+.add-post-page {
+    background-color: #F9F6F2;
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.add-post-container {
+    width: 100%;
+    max-width: 650px;
+    background-color: #FFFFFF;
+    padding: 25px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.add-post-container h1 {
+    color: #2D211E;
+    font-size: 26px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.add-post-container > p {
+    color: #765E4B;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+#add-post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #2D211E;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #E5DDD4;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #2D211E;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    min-height: 120px;
+}
+
+#add-post-form button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background-color: #765D49;
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#add-post-form button:hover {
+    background-color: #5D4939;
+}
+
+#form-message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+    color: #765E4B;
+}
+
+
+/* FOR BIG SCREENS  */
+
+@media only screen and (min-width: 769px) {
+    .mob-menu {
+        display: none;
+    }
+
+    header {
+        display: flex;
+
+    }
+
+    .logo {
+        width: 50%;
+    }
+
+    nav {
+        display: flex;
+
+        width: 50%;
+        flex-direction: row;
+
+    }
+
+    nav a {
+        border: none;
+    }
+
+    .categories-list {
+        /* gap: 10%; */
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        gap: 12px;
+    }
+
+    .inspiration-list {
+        grid-template-columns: 1fr 1fr 1fr;
+
+    }
+
+    .categories-list button {
+        /* padding: 8px 5px;
+        font-size: 13px; */
+        padding: 10px 20px;
+
+    }
+
+    .add-post-page {
+        padding: 55px 25px;
+    }
+
+    .add-post-container {
+        padding: 35px 40px;
+    }
+
+    .add-post-container h1 {
+        font-size: 30px;
+    }
+}
