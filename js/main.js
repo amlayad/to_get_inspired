@@ -149,7 +149,6 @@ function displayCards(cards) {
 
 
 
-
 function displayPageCards() {
     if (window.location.pathname === "/" ||
         window.location.pathname.includes("index.html")) {
@@ -227,7 +226,9 @@ categoryButtons.forEach(function (category) {
         });
         category.classList.add("active-button");
 
-        filterByCategory(category.textContent)
+
+        filterByCategory(category.textContent);
+
     });
 });
 
@@ -280,6 +281,62 @@ function createInspiration(inputTitle, inputDescription, inputCategory, inputIma
     return newCard;
 
 }
+
+
+//card modal
+
+const modal = document.querySelector('.modal');
+
+inspirationList.addEventListener("click", function (event) {
+
+    const clickedCard = event.target.closest(".inspiration-card");
+
+    if (!clickedCard) {
+        return;
+    }
+
+    modal.classList.add("open");
+
+    // Image
+    const modalImg = modal.querySelector("img");
+    const cardImg = clickedCard.querySelector("img");
+
+    modalImg.src = cardImg.src;
+    modalImg.alt = cardImg.alt;
+
+    // Category
+    const modalCategory = modal.querySelector(".card-category");
+    const cardCategory = clickedCard.querySelector(".card-category");
+
+    modalCategory.textContent = cardCategory.textContent;
+
+    // Title
+    const modalH2 = modal.querySelector("h2");
+    const cardH3 = clickedCard.querySelector("h3");
+
+    modalH2.textContent = cardH3.textContent;
+
+    // Description
+    const modalDescription = modal.querySelector("p");
+    const cardDescription = clickedCard.querySelector("p");
+
+    modalDescription.textContent = cardDescription.textContent;
+
+    // Author and Date
+    const modalInfo = modal.querySelectorAll(".card-info span");
+    const cardInfo = clickedCard.querySelectorAll(".card-info span");
+
+    modalInfo[0].textContent = cardInfo[0].textContent;
+    modalInfo[1].textContent = cardInfo[1].textContent;
+
+});
+
+const closeModal = document.querySelector('.close-modal');
+
+closeModal.addEventListener("click", function () {
+    modal.classList.remove("open");
+});
+
 
 
 
