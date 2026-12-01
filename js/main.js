@@ -1,5 +1,5 @@
 
-//Menu mob and website
+//Menu mob 
 const menuButton = document.querySelector(".mob-menu");
 const nav = document.querySelector("nav");
 function toggleMenu() {
@@ -148,7 +148,7 @@ function displayCards(cards) {
 
 
 
-
+//How to display cards depending on current page
 function displayPageCards() {
     if (window.location.pathname === "/" ||
         window.location.pathname.includes("index.html")) {
@@ -157,6 +157,9 @@ function displayPageCards() {
         displayCards(inspirations);
     }
 }
+
+
+
 // Search
 
 let searchInput = document.getElementById("search");
@@ -187,15 +190,13 @@ if (searchInput) {
     searchInput.addEventListener("input", function () {
         let searchTerm = searchInput.value.trim().toLowerCase();
 
-        if (document.querySelector('.active-button')) {
+        if (document.querySelector('.active-button')) {           //If a category filter is selected
             searchInspirations(filteredcards, searchTerm);
         }
 
-        else if (searchTerm === "") {
+        else if (searchTerm === "") {              
 
             displayPageCards();
-            return;
-
         }
         else {
             searchInspirations(inspirations, searchTerm);
@@ -212,22 +213,22 @@ if (searchInput) {
 
 let categoryButtons = document.querySelectorAll('.categories-list button')
 
-categoryButtons.forEach(function (category) {
-    category.addEventListener("click", function () {
+categoryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
 
-        if (category.classList.contains("active-button")) {
+        if (button.classList.contains("active-button")) {
             displayPageCards();
-            category.classList.remove("active-button");
+            button.classList.remove("active-button");
 
             return;
         }
         categoryButtons.forEach(function (button) {
             button.classList.remove("active-button");
         });
-        category.classList.add("active-button");
+        button.classList.add("active-button");
 
 
-        filterByCategory(category.textContent);
+        filterByCategory(button.textContent);
 
     });
 });
@@ -248,44 +249,36 @@ function filterByCategory(categoryName) {
 //Add post
 
 const form = document.getElementById('add-post-form');
+
 if (form) {
     form.addEventListener('submit', function (event) {
         event.preventDefault();
+
         const inputTitle = document.getElementById('title').value;
         const inputDescription = document.getElementById('description').value;
         const inputCategory = document.getElementById('category').value;
         const inputImage = document.getElementById('image').value;
         const inputAuthor = document.getElementById('author').value;
 
-        const newCard = createInspiration(inputTitle, inputDescription, inputCategory, inputImage, inputAuthor);
+        const newCard = new Object();
+
+        newCard.title = inputTitle;
+        newCard.description = inputDescription;
+        newCard.category = inputCategory;
+        newCard.image = inputImage;
+        newCard.author = inputAuthor;
+        newCard.date = new Date().toLocaleDateString();
+
         postInspiration(newCard);
-
     });
-}
-
-
-
-
-
-
-
-function createInspiration(inputTitle, inputDescription, inputCategory, inputImage, inputAuthor) {
-    const newCard = new Object();
-    newCard.title = inputTitle;
-    newCard.description = inputDescription;
-    newCard.category = inputCategory;
-    newCard.image = inputImage;
-    newCard.author = inputAuthor;
-    newCard.date = new Date().toLocaleDateString();
-    console.log(newCard);
-    return newCard;
-
 }
 
 
 //card modal
 
 const modal = document.querySelector('.modal');
+
+if(modal){
 
 inspirationList.addEventListener("click", function (event) {
 
@@ -337,7 +330,7 @@ closeModal.addEventListener("click", function () {
     modal.classList.remove("open");
 });
 
-
+}
 
 
 
