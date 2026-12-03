@@ -1,5 +1,7 @@
 # To Get Inspired
 
+**[Live Demo](https://amlayad.github.io/to_get_inspired/)** | **[GitHub Repository](https://github.com/amlayad/to_get_inspired)**
+
 ## About the Project
 
 To Get Inspired is a front-end web application that allows users to discover creative ideas and find inspiration across different categories.
