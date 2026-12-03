@@ -150,8 +150,8 @@ function displayCards(cards) {
 
 //How to display cards depending on current page
 function displayPageCards() {
-    if (window.location.pathname === "/" ||
-        window.location.pathname.includes("index.html")) {
+    if (window.location.pathname.endsWith("/") ||
+    window.location.pathname.includes("index.html")) {
         displayCards(inspirations.slice(0, 5));
     } else if (window.location.pathname.includes("explore.html")) {
         displayCards(inspirations);
